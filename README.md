@@ -35,7 +35,7 @@ Current packages:
 - `shell`: `.zshrc`, `.bashrc`
 - `git`: `.gitconfig`
 - `home`: `.hidden` for GUI home-folder cleanup
-- `icons`: user-local icons, including the Kitty app icon
+- `icons`: user-local icons and launcher overrides, including the Kitty app icon
 - `vim`: `.vimrc`
 - `xresources`: `.Xresources`
 - `nvim`: Neovim config under `.config/nvim`
