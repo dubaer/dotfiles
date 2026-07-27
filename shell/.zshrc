@@ -3,7 +3,11 @@ export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
-mkdir -p "$XDG_CACHE_HOME/zsh" "$XDG_STATE_HOME"/{zsh,node,python,sqlite,less}
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_CUSTOM="${ZSH_CUSTOM:-$XDG_CONFIG_HOME/oh-my-zsh/custom}"
+ZSH_CACHE_DIR="${ZSH_CACHE_DIR:-$XDG_CACHE_HOME/oh-my-zsh}"
+mkdir -p "$XDG_CACHE_HOME/zsh" "$XDG_STATE_HOME"/{zsh,node,python,sqlite,less} \
+  "$ZSH_CACHE_DIR" "$ZSH_CUSTOM"/{functions,completions,plugins,themes}
 typeset -U path PATH
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
 export HISTSIZE=10000
@@ -23,8 +27,6 @@ setopt HIST_REDUCE_BLANKS
 # If you come from bash you might have to change your $PATH.
 path=("$HOME/bin" "$HOME/.local/bin" "/usr/local/bin" $path)
 # set -o vi
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
 ZSH_DISABLE_COMPFIX=true
 
 # Set name of the theme to load --- if set to "random", it will
