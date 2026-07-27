@@ -1,8 +1,3 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-# PROMPT_DIRTRIM=5
-
 # Keep transient shell and REPL files out of the home directory.
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -51,13 +46,8 @@ ZSH_THEME="robbyrussell"
 # Case-sensitive completion must be off. _ and - will be interchangeable.
 # HYPHEN_INSENSITIVE="true"
 
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
+# Disable Oh My Zsh startup update checks; update manually with `omz update`.
 zstyle ':omz:update' mode disabled
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
 
 # Uncomment the following line if pasting URLs and other text is messed up.
 # DISABLE_MAGIC_FUNCTIONS="true"
@@ -127,17 +117,8 @@ source $ZSH/oh-my-zsh.sh
 #
 # Example aliases
 alias zshrc="nvim ~/.zshrc"
-alias omz="nvim ~/.oh-my-zsh"
 # eval "$(starship init zsh)"
 # source ~/gitstatus/gitstatus.prompt.zsh
-
-
-# Generated for envman. Do not edit.
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
-
-setopt NO_HUP
-setopt NO_CHECK_JOBS
-
 
 # Disable venv prompt indicator
 export VIRTUAL_ENV_DISABLE_PROMPT=1
