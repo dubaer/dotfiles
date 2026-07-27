@@ -9,6 +9,7 @@ export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 mkdir -p "$XDG_CACHE_HOME/zsh" "$XDG_STATE_HOME"/{zsh,node,python,sqlite,less}
+typeset -U path PATH
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
 export HISTSIZE=10000
 export SAVEHIST=10000
@@ -17,14 +18,19 @@ export NODE_REPL_HISTORY="$XDG_STATE_HOME/node/repl_history"
 export SQLITE_HISTORY="$XDG_STATE_HOME/sqlite/history"
 export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
 export LESSHISTFILE="$XDG_STATE_HOME/less/history"
+setopt APPEND_HISTORY
+setopt INC_APPEND_HISTORY
+setopt EXTENDED_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
 
 # If you come from bash you might have to change your $PATH.
-export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+path=("$HOME/bin" "$HOME/.local/bin" "/usr/local/bin" $path)
 # set -o vi
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
-
-export TERM=xterm-256color
+ZSH_DISABLE_COMPFIX=true
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -47,7 +53,7 @@ ZSH_THEME="robbyrussell"
 
 # Uncomment one of the following lines to change the auto-update behavior
 # zstyle ':omz:update' mode disabled  # disable automatic updates
-zstyle ':omz:update' mode auto      # update automatically without asking
+zstyle ':omz:update' mode disabled
 # zstyle ':omz:update' mode reminder  # just remind me to update when it's time
 
 # Uncomment the following line to change how often to auto-update (in days).
@@ -74,7 +80,7 @@ zstyle ':omz:update' mode auto      # update automatically without asking
 # Uncomment the following line if you want to disable marking untracked files
 # under VCS as dirty. This makes repository status check for large repositories
 # much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
+DISABLE_UNTRACKED_FILES_DIRTY="true"
 
 # Uncomment the following line if you want to change the command execution time
 # stamp shown in the history command output.
@@ -92,9 +98,10 @@ zstyle ':omz:update' mode auto      # update automatically without asking
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(colorize colored-man-pages emoji fzf)
+plugins=(colored-man-pages)
 
 source $ZSH/oh-my-zsh.sh
+[[ -o interactive && -t 0 && -r /usr/share/fzf/shell/key-bindings.zsh ]] && source /usr/share/fzf/shell/key-bindings.zsh
 
 # User configuration
 
@@ -107,7 +114,7 @@ source $ZSH/oh-my-zsh.sh
  if [[ -n $SSH_CONNECTION ]]; then
    export EDITOR='vim'
  else
-   export EDITOR='mvim'
+   export EDITOR='nvim'
  fi
 
 # Compilation flags
@@ -135,13 +142,6 @@ setopt NO_CHECK_JOBS
 # Disable venv prompt indicator
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 
-# Clean prompt when venv is active
-precmd() {
-  if [[ -n "$VIRTUAL_ENV" ]]; then
-    PROMPT='➜ snake '
-  fi
-}
-
 # Quick Python alias
 alias py='python'
 alias lh='ls --almost-all --group-directories-first'
@@ -150,5 +150,4 @@ alias home='cd ~ && ls --group-directories-first'
 
 export WASMTIME_HOME="$HOME/.wasmtime"
 
-export PATH="$WASMTIME_HOME/bin:$PATH"
-alias BISMILLAH='{highlighted_command}'
+[[ -d "$WASMTIME_HOME/bin" ]] && path=("$WASMTIME_HOME/bin" $path)

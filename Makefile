@@ -1,4 +1,4 @@
-PACKAGES := git home kitty nvim shell vim xresources
+PACKAGES := git home icons kitty nvim shell vim xresources
 STOW := stow
 STOW_FLAGS := --target=$(HOME) --no-folding
 

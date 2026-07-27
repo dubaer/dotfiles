@@ -35,6 +35,7 @@ Current packages:
 - `shell`: `.zshrc`, `.bashrc`
 - `git`: `.gitconfig`
 - `home`: `.hidden` for GUI home-folder cleanup
+- `icons`: user-local icons, including the Kitty app icon
 - `vim`: `.vimrc`
 - `xresources`: `.Xresources`
 - `nvim`: Neovim config under `.config/nvim`
@@ -43,5 +44,5 @@ Current packages:
 Equivalent direct Stow command:
 
 ```sh
-stow --target=/home/ramsan --no-folding git home kitty nvim shell vim xresources
+stow --target=/home/ramsan --no-folding git home icons kitty nvim shell vim xresources
 ```
